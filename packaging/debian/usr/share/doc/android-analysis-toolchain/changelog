@@ -1,3 +1,17 @@
+android-analysis-toolchain (2.2.1) unstable; urgency=medium
+
+  * Reparación de dependencias en Ubuntu: las herramientas Python se
+    instalan en un venv propio ($TOOLS_DIR/.venv) desde
+    requirements.lock con --require-hashes, en vez de pip --user sobre
+    el Python del sistema, que Ubuntu marca externally-managed
+    (PEP 668) y rechazaba la instalación.
+  * python3-venv en la fase base APT y en Depends del paquete.
+  * El instalador se niega a correr con sudo (pedirá sudo solo para
+    APT) y las dependencias Python se instalan una sola vez por
+    ejecución, no una por fase.
+
+ -- hubgunter4-ops <2.72937384e+08+hubgunter4-ops@users.noreply.github.com>  Wed, 16 Dec 2026 13:09:00 -0600
+
 android-analysis-toolchain (2.2.0) unstable; urgency=medium
 
   * Apartado ENCRYPT: verificar el cifrado del sistema (ro.crypto.*,

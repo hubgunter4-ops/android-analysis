@@ -33,7 +33,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=src/android_toolchain/scope.sh
 source "$SCRIPT_DIR/scope.sh"
 
-ENCRYPT_VERSION="2.2.0"
+ENCRYPT_VERSION="2.2.1"
 OUT_DIR="${OUT_DIR:-$HOME/security-tools/encrypt}"
 SERIAL=""
 SCOPE_FILE=""

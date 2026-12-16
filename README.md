@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hubgunter4-ops/android-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/hubgunter4-ops/android-analysis/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](android-analysis-toolchain_2.2.0_all.deb)
+[![Version](https://img.shields.io/badge/version-2.2.1-blue.svg)](android-analysis-toolchain_2.2.1_all.deb)
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](requirements.lock)
 
 ![Panel Tkinter de Android Analysis](docs/panel-tkinter.png)
@@ -24,7 +24,7 @@ Línea de comandos: revisa siempre el plan con `--dry-run` antes de una operaci�
 ```bash
 # Instalar el toolchain (plan primero, luego real)
 ./install.sh --dry-run --static-only --plan-json
-sudo -E ./install.sh --static-only
+./install.sh --static-only
 
 # Trazas ADB: procesos, fallos/errores y kernel a archivos de evidencia
 ./src/no4nn.sh --traces --dry-run --serial emulator-5554
@@ -82,17 +82,17 @@ El workflow no publica releases, no modifica ramas y usa `permissions: contents:
 
 ## Flujo recomendado
 
-El flujo recomendado es ejecutar `--guided` o `--interactive`, elegir `--static-only`, `--dynamic-only` o `all`, generar plan con `--plan-json`, revisar `JADX_SHA256` y solo después instalar. Para estático usa `sudo -E ./src/no4nn.sh --static-only`; para una previsión dinámica usa `./src/no4nn.sh --dry-run --dynamic-only`. ADB no se conecta automáticamente a dispositivos. El operador debe registrar target, ventana, privilegios, dependencias, resultado y procedimiento de cleanup. Un plan, dry-run o diagnóstico no equivale a una ejecución real ni a una vulnerabilidad confirmada.
+El flujo recomendado es ejecutar `--guided` o `--interactive`, elegir `--static-only`, `--dynamic-only` o `all`, generar plan con `--plan-json`, revisar `JADX_SHA256` y solo después instalar. Para estático usa `./src/no4nn.sh --static-only` (sin sudo: el instalador lo pide solo para APT); para una previsión dinámica usa `./src/no4nn.sh --dry-run --dynamic-only`. ADB no se conecta automáticamente a dispositivos. El operador debe registrar target, ventana, privilegios, dependencias, resultado y procedimiento de cleanup. Un plan, dry-run o diagnóstico no equivale a una ejecución real ni a una vulnerabilidad confirmada.
 
 ## Pasos de instalación
 
-Requisitos: Ubuntu, Bash, `sudo` para APT, Python 3, `python3-tk`, Java y conectividad HTTPS. Las fases dinámicas requieren ADB, emulador/dispositivo de laboratorio, Frida/objection y permisos de depuración; la fase de tráfico requiere Wireshark/tcpdump/mitmproxy. El bootstrap instala las herramientas Python para el usuario actual mediante `requirements.lock`, que fija dependencias transitivas y hashes con `--require-hashes`; no crea ni activa `.venv`:
+Requisitos: Ubuntu, Bash, `sudo` para APT, Python 3, `python3-venv`, `python3-tk`, Java y conectividad HTTPS. Las fases dinámicas requieren ADB, emulador/dispositivo de laboratorio, Frida/objection y permisos de depuración; la fase de tráfico requiere Wireshark/tcpdump/mitmproxy. El bootstrap instala las herramientas Python en un entorno virtual propio (`$TOOLS_DIR/.venv`, por defecto `~/security-tools/.venv`) mediante `requirements.lock`, que fija dependencias transitivas y hashes con `--require-hashes`. No usa `pip --user` ni toca el Python del sistema: en Ubuntu ese Python es *externally-managed* (PEP 668) y pip se niega a instalar ahí. No ejecutes el instalador con `sudo`; córrelo como tu usuario y pedirá sudo solo para APT:
 ```bash
 ./install.sh --help
 ./install.sh --guided
 ./install.sh --dry-run --static-only --plan-json
 # después de revisar el plan
-sudo -E ./install.sh --static-only
+./install.sh --static-only
 ```
 También existe una interfaz gráfica nativa para estaciones con escritorio y Tk disponible:
 ```bash
@@ -101,20 +101,20 @@ También existe una interfaz gráfica nativa para estaciones con escritorio y Tk
 La GUI empieza en modo **dry-run**, permite seleccionar el alcance, el directorio de herramientas,
 el estilo del banner y si se omite APT, muestra la salida en vivo y solicita confirmación antes de
 una instalación real. El modo CLI permanece disponible para servidores y automatización.
-`--tools-dir` cambia la raíz de instalación. JADX, dex2jar y MobSF están fijados a una versión o commit aprobado y JADX se verifica obligatoriamente con SHA-256. APT, JADX, MobSF, Frida y ADB se preparan solo según la política de la estación. Si una herramienta Python queda en `$HOME/.local/bin`, añade esa ruta al `PATH`.
+`--tools-dir` cambia la raíz de instalación. JADX, dex2jar y MobSF están fijados a una versión o commit aprobado y JADX se verifica obligatoriamente con SHA-256. APT, JADX, MobSF, Frida y ADB se preparan solo según la política de la estación. Las herramientas Python quedan en `$TOOLS_DIR/.venv/bin` (por defecto `~/security-tools/.venv/bin`); añade esa ruta al `PATH` o actívalo con `source ~/security-tools/.venv/bin/activate`.
 
 Punto de entrada principal: `./src/no4nn.sh`. Revisa siempre `--help` y la autorización vigente antes de elegir una operación activa.
 
 ### Versión CLI
 
-La interfaz de línea de comandos actual es **v2.2.0**. Se consulta con:
+La interfaz de línea de comandos actual es **v2.2.1**. Se consulta con:
 
 ```bash
 ./install.sh --help
 ./src/no4nn.sh --help
 ```
 
-El CLI soporta `--dry-run`, `--plan-json`, `--static-only`, `--dynamic-only`, `--skip-apt`, `--interactive`, `--guided` y `--gui`. La versión también aparece en el banner como `Version 2.2.0`.
+El CLI soporta `--dry-run`, `--plan-json`, `--static-only`, `--dynamic-only`, `--skip-apt`, `--interactive`, `--guided` y `--gui`. La versión también aparece en el banner como `Version 2.2.1`.
 
 ### Trazas ADB
 
@@ -138,11 +138,11 @@ La pestaña **APPS** de la GUI (o `./src/no4nn.sh --apps`) lista las apps del di
 
 ## Integración con Ubuntu
 
-El repositorio incluye un icono SVG, un archivo `.desktop` y un paquete Debian versionado. Puedes consultar directamente el [paquete `.deb` v2.2.0](android-analysis-toolchain_2.2.0_all.deb), el [lanzador `.desktop`](packaging/debian/usr/share/applications/android-analysis.desktop), el [icono SVG](packaging/debian/usr/share/icons/hicolor/scalable/apps/android-analysis.svg) y el [script de construcción](packaging/build-deb.sh).
+El repositorio incluye un icono SVG, un archivo `.desktop` y un paquete Debian versionado. Puedes consultar directamente el [paquete `.deb` v2.2.1](android-analysis-toolchain_2.2.1_all.deb), el [lanzador `.desktop`](packaging/debian/usr/share/applications/android-analysis.desktop), el [icono SVG](packaging/debian/usr/share/icons/hicolor/scalable/apps/android-analysis.svg) y el [script de construcción](packaging/build-deb.sh).
 
 ```bash
 ./packaging/build-deb.sh
-sudo apt install ./android-analysis-toolchain_2.2.0_all.deb
+sudo apt install ./android-analysis-toolchain_2.2.1_all.deb
 ```
 
 Consulta [docs/desktop-integration.md](docs/desktop-integration.md) para la estructura, los campos del lanzador y la actualización manual del menú.
@@ -153,9 +153,9 @@ Kali Linux usa el mismo formato Debian, por lo que el paquete se puede construir
 
 ```bash
 sudo apt update
-sudo apt install -y python3-tk android-tools-adb dpkg-dev
+sudo apt install -y python3-venv python3-tk android-tools-adb dpkg-dev
 ./packaging/build-deb.sh
-sudo apt install ./android-analysis-toolchain_2.2.0_all.deb
+sudo apt install ./android-analysis-toolchain_2.2.1_all.deb
 ```
 
 El icono fuente está disponible en [`assets/android-analysis-kali.svg`](assets/android-analysis-kali.svg) y se instala en el paquete como `android-analysis.svg`. Después de instalar, busca **Android Analysis** en el menú de Kali o ejecuta `android-analysis` desde una terminal.
@@ -199,7 +199,7 @@ El modo `--guided` explica el flujo y termina. `--dry-run` genera el plan sin mo
 Para análisis estático:
 
 ```bash
-sudo -E ./install.sh --static-only
+./install.sh --static-only
 ```
 
 Para fases dinámicas usa `--dynamic-only` únicamente en una estación autorizada con ADB, emulador o dispositivo de laboratorio, Frida/objection y las herramientas de captura aprobadas. `--skip-apt` evita usar APT en una imagen ya preparada y `--tools-dir PATH` fija el directorio de instalación.

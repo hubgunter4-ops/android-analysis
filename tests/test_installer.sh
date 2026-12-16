@@ -31,6 +31,30 @@ grep -q 'MobSF' <<<"$static_output"
 grep -q -- '--requirement' <<<"$static_output"
 grep -q 'requirements.lock' <<<"$static_output"
 grep -q -- '--require-hashes' <<<"$static_output"
+# Regresión PEP 668 (Ubuntu): dependencias Python en venv propio, nunca
+# pip --user ni --break-system-packages sobre el Python del sistema.
+grep -q 'python3 -m venv' <<<"$static_output"
+grep -q '/.venv/bin/python -m pip install' <<<"$static_output"
+grep -q 'python3-venv' <<<"$static_output"
+! grep -q -- 'pip install --user' <<<"$static_output"
+! grep -q -- '--break-system-packages' src/android_toolchain/core.sh
+! grep -q -- 'pip install --user' src/android_toolchain/core.sh
+grep -q 'python3-venv' packaging/debian/DEBIAN/control
+# chmod 0755 conserva setgid en directorios y dpkg-deb lo rechaza.
+grep -q 'chmod 00755' packaging/build-deb.sh
+! grep -q 'sudo -E' README.md
+# Las tres fases comparten venv: una sola instalación pip por ejecución.
+full_output="$(bash src/no4nn.sh --dry-run --tools-dir /tmp/tool09-full)"
+test "$(grep -c 'pip install' <<<"$full_output")" -eq 1
+# Con sudo el instalador se niega (venv/binarios quedarían de root).
+# Solo se comprueba corriendo como root; como usuario normal no se
+# lanza una instalación real desde los tests.
+if (( EUID == 0 )); then
+    if SUDO_USER=operador bash src/no4nn.sh --static-only --tools-dir /tmp/tool09-sudo >/dev/null 2>&1; then
+        echo 'instalador con sudo no fue rechazado' >&2
+        exit 1
+    fi
+fi
 grep -q 'b5bda4fb4935ae8b3869b422454ae3b3896c7bc1' src/android_toolchain/core.sh
 grep -q '7a4785fb3b55949231dd2b5d7df82ccba02a114f' src/android_toolchain/core.sh
 ! grep -q 'releases/latest' src/android_toolchain/core.sh
