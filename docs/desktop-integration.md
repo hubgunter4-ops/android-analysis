@@ -39,8 +39,8 @@ No se debe poner la ruta absoluta en `Icon`; usar el nombre permite que el tema 
 ## Construir e instalar
 
 ```bash
-dpkg-deb --build packaging/debian android-analysis-toolchain_2.1.0_all.deb
-sudo apt install ./android-analysis-toolchain_2.1.0_all.deb
+dpkg-deb --build packaging/debian android-analysis-toolchain_2.2.1_all.deb
+sudo apt install ./android-analysis-toolchain_2.2.1_all.deb
 ```
 
 Después de instalar, busca **Android Analysis** en el menú de aplicaciones o ejecútala con:

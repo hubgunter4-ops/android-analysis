@@ -6,7 +6,7 @@
 set -Eeuo pipefail
 IFS=$'\n\t'
 
-VERSION="2.2.0"
+VERSION="2.2.1"
 TOOLS_DIR="${TOOLS_DIR:-$HOME/security-tools}"
 JADX_VERSION="1.5.6"
 JADX_URL="https://github.com/skylot/jadx/releases/download/v${JADX_VERSION}/jadx-${JADX_VERSION}.zip"
@@ -64,6 +64,7 @@ APPS_SERIAL=""
 APPS_DIR=""
 APPS_TODAS=0
 APPS_CONFIRM=0
+PYTHON_TOOLS_DONE=0
 SCOPE_FILE=""
 BANNER_STYLE="${BANNER_STYLE:-$((RANDOM % 3))}"
 
@@ -191,7 +192,7 @@ Variables:
 Ejemplos:
   ./src/no4nn.sh --dry-run --static-only
   ./src/no4nn.sh --plan-json --dynamic-only --tools-dir /opt/security-tools
-  sudo -E ./src/no4nn.sh --tools-dir "$HOME/security-tools" --banner-style 1
+  ./src/no4nn.sh --tools-dir "$HOME/security-tools" --banner-style 1
   ./src/no4nn.sh --traces --dry-run --serial emulator-5554
   ./src/no4nn.sh --traces --serial emulator-5554 --traces-confirm
 EOF
@@ -303,7 +304,10 @@ install_base() {
     log "[1/6] Dependencias base"
     (( SKIP_APT )) && { log "apt omitido por --skip-apt"; return; }
     sudo_run apt-get update
-    sudo_run apt-get install -y build-essential git curl wget unzip python3 python3-pip python3-tk default-jdk
+    # python3-venv (no python3-pip): en Ubuntu el Python del sistema es
+    # externally-managed (PEP 668) y pip --user/--system se rechaza; las
+    # herramientas Python van en un venv propio bajo $TOOLS_DIR/.venv.
+    sudo_run apt-get install -y build-essential git curl wget unzip python3 python3-venv python3-tk default-jdk
 }
 
 install_adb() {
@@ -363,12 +367,27 @@ clone_fixed() {
 }
 
 python_tools() {
-    if (( DRY_RUN )); then
-        run python3 -m pip install --user --require-hashes --requirement "$ROOT_DIR/requirements.lock"
-    else
-        python3 -m pip install --user --require-hashes --requirement "$ROOT_DIR/requirements.lock"
+    # Una sola instalación por ejecución: las fases estática, dinámica y de
+    # tráfico comparten el mismo venv y el mismo requirements.lock.
+    if (( PYTHON_TOOLS_DONE )); then
+        log "Herramientas Python ya instaladas en esta ejecución: $TOOLS_DIR/.venv"
+        return
     fi
-    log "Herramientas Python instaladas para el usuario actual; usa $HOME/.local/bin en PATH"
+    local venv_dir="$TOOLS_DIR/.venv"
+    local venv_python="$venv_dir/bin/python"
+    if (( DRY_RUN )); then
+        run python3 -m venv "$venv_dir"
+        run "$venv_python" -m pip install --require-hashes --requirement "$ROOT_DIR/requirements.lock"
+    else
+        if [[ ! -x "$venv_python" || ! -x "$venv_dir/bin/pip" ]]; then
+            if ! python3 -m venv "$venv_dir"; then
+                fail "no se pudo crear el entorno virtual en $venv_dir; en Ubuntu instala python3-venv (sudo apt install python3-venv) y reintenta"
+            fi
+        fi
+        "$venv_python" -m pip install --require-hashes --requirement "$ROOT_DIR/requirements.lock"
+    fi
+    PYTHON_TOOLS_DONE=1
+    log "Herramientas Python instaladas en el venv $venv_dir; añade $venv_dir/bin a tu PATH"
 }
 
 install_static() {
@@ -390,7 +409,7 @@ install_traffic() {
     local user_name="${SUDO_USER:-${USER:-$(id -un)}}"
     if (( ! DRY_RUN )); then sudo_run usermod -aG wireshark "$user_name" || log "no se pudo añadir $user_name al grupo wireshark"; fi
     python_tools
-    log "mitmproxy queda disponible normalmente en $HOME/.local/bin/mitmproxy"
+    log "mitmproxy queda disponible en $TOOLS_DIR/.venv/bin/mitmproxy"
 }
 
 summary() {
@@ -401,7 +420,7 @@ summary() {
 
  ESTÁTICO: apktool, jadx, dex2jar, androguard, quark-engine, apkid, MobSF
  DINÁMICO: adb, frida-tools, objection, mitmproxy, wireshark, tcpdump
- Python user scripts: $HOME/.local/bin
+ Python venv: $TOOLS_DIR/.venv (binarios en $TOOLS_DIR/.venv/bin)
  Manuales/clones: $TOOLS_DIR
 ==================================================================
 EOF
@@ -667,6 +686,12 @@ android_toolchain_main() {
         (( STATIC_ONLY && DYNAMIC_ONLY )) && fail "selección de fases incompatible"
     fi
     if (( PLAN_JSON )); then plan_json; return 0; fi
+    # Con sudo el venv y las herramientas quedarían propiedad de root y
+    # fuera del PATH del operador. El instalador ya pide sudo solo para
+    # APT (sudo_run); debe correrse como el usuario normal.
+    if (( ! DRY_RUN && EUID == 0 )) && [[ -n "${SUDO_USER:-}" && "$SUDO_USER" != root ]]; then
+        fail "no ejecutes el instalador con sudo; córrelo como tu usuario (./install.sh ...) y pedirá sudo solo para APT"
+    fi
     if (( ! DRY_RUN )); then mkdir -p "$TOOLS_DIR"; fi
 
     banner

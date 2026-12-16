@@ -1,9 +1,9 @@
 Package: android-analysis-toolchain
-Version: 2.2.0
+Version: 2.2.1
 Section: devel
 Priority: optional
 Architecture: all
-Depends: python3 (>= 3.10), python3-tk, android-tools-adb
+Depends: python3 (>= 3.10), python3-venv, python3-tk, android-tools-adb
 Maintainer: hubgunter4-ops <2.72937384e+08+hubgunter4-ops@users.noreply.github.com>
 Description: Authorized Android analysis toolchain GUI
  Native Tkinter interface for authorized Android analysis, ADB and instrumentation workflows.

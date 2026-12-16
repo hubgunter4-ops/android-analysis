@@ -98,7 +98,7 @@ class ToolchainGUI(tk.Tk):
         status_bar.pack(fill="x", pady=(14, 0))
         ttk.Label(status_bar, text="●", foreground=theme.SUCCESS, background=theme.BG).pack(side="left", padx=(0, 7))
         ttk.Label(status_bar, textvariable=self.status, style="Subtitle.TLabel").pack(side="left")
-        ttk.Label(status_bar, text="v2.2.0  ·  secure provisioning", style="Subtitle.TLabel").pack(side="right")
+        ttk.Label(status_bar, text="v2.2.1  ·  secure provisioning", style="Subtitle.TLabel").pack(side="right")
 
     def show_diagnostics(self) -> None:
         """Ejecuta solo comprobaciones locales y muestra el resultado."""

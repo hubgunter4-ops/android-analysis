@@ -207,44 +207,44 @@ jobs:
 
       - name: Verify package contents and metadata
         run: |
-          dpkg-deb --info android-analysis-toolchain_2.2.0_all.deb
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/diagnostics.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/traces_view.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/audit_view.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/connect_view.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/device_detect.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/analyze_view.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/apps_view.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/ui/encrypt_view.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/encrypt.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/encrypt-android.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/android-app/app-debug.apk'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rwxr-xr-x.*android-app/build-local.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rwxr-xr-x.*android-app/gradlew'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/android-app/app/src/main/java/com/zapia/devicecrypt/MainActivity.java'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/apps.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/analyze_traces.py'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/connect.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/android_toolchain/scope.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/android_toolchain/traces.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/src/android_toolchain/audit.sh'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/trazas-adb.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/auditoria-adb.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/conexion-adb.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/alcance-laboratorio.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/analizar-trazas.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/docs/apps-uso-conexiones.md'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/doc/android-analysis-toolchain/copyright'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/doc/android-analysis-toolchain/changelog.Debian.gz'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q 'usr/share/android-analysis/requirements.lock'
-          dpkg-deb --contents android-analysis-toolchain_2.2.0_all.deb | grep -q -- '-rw-r--r--.*requirements.lock'
-          lintian --fail-on error android-analysis-toolchain_2.2.0_all.deb
+          dpkg-deb --info android-analysis-toolchain_2.2.1_all.deb
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/diagnostics.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/traces_view.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/audit_view.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/connect_view.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/device_detect.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/analyze_view.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/apps_view.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/ui/encrypt_view.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/encrypt.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/encrypt-android.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/android-app/app-debug.apk'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rwxr-xr-x.*android-app/build-local.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rwxr-xr-x.*android-app/gradlew'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/android-app/app/src/main/java/com/zapia/devicecrypt/MainActivity.java'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/apps.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/analyze_traces.py'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rwxr-xr-x.*src/android_toolchain/connect.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/android_toolchain/scope.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/android_toolchain/traces.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/src/android_toolchain/audit.sh'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/trazas-adb.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/auditoria-adb.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/conexion-adb.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/alcance-laboratorio.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/analizar-trazas.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/docs/apps-uso-conexiones.md'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/doc/android-analysis-toolchain/copyright'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/doc/android-analysis-toolchain/changelog.Debian.gz'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q 'usr/share/android-analysis/requirements.lock'
+          dpkg-deb --contents android-analysis-toolchain_2.2.1_all.deb | grep -q -- '-rw-r--r--.*requirements.lock'
+          lintian --fail-on error android-analysis-toolchain_2.2.1_all.deb
 
       - name: Upload Debian package artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-analysis-toolchain-${{ github.sha }}
-          path: android-analysis-toolchain_2.2.0_all.deb
+          path: android-analysis-toolchain_2.2.1_all.deb
           if-no-files-found: error
           retention-days: 14

@@ -1,4 +1,4 @@
-# Versions reviewed and pinned for the Android Analysis 2.1.0 toolchain.
+# Versions reviewed and pinned for the Android Analysis 2.2.1 toolchain.
 # Update deliberately, review transitive changes, and regenerate this file before release.
 androguard==4.1.4
 quark-engine==26.9.1
